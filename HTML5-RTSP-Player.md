@@ -6,10 +6,26 @@ It requires support of HTML5 Video with Media Sources Extensions for playback. A
 proxy for retransmitting RTSP streams to browser.
 
 ![](http://www.specforge.com/images/html5_rtsp_player/html5_player.png)
-   
+      
 It works by muxing RTP h.264 payload into ISO BMFF (MP4) fragments. 
 
 html5_rtsp_player.js is written in ECMAScript6, and transpiled in ECMAScript5 using Babel.
+
+## Live test stream
+
+Link to server running with websock_rtsp_proxy and test page http://srv.tom.ru
+
+Browser support: 
+
+* Firefox v.42+
+* Chrome v.23+
+* OSX Safari v.8+
+* MS Edge v.13+
+* Opera v.15+
+* Android browser v.5.0+
+* IE Mobile v.11+
+
+Not supported in iOS Safari and Internet Explorer
 
 ## Install
 
@@ -29,7 +45,7 @@ Setup player in your js:
 ```
 import * as rtsp from 'rtsp_player';
 
-rtsp.RTSP_CONFIG['websocket.url'] = "ws://websocket_proxy_address/ws";
+rtsp.RTSP_CONFIG['websocket.url'] = "ws://websocket_proxy_address/ws"; // You should specify address of proxy described below
 
 let player = rtsp.attach(document.getElementById('test_video'));
 ```
@@ -86,22 +102,26 @@ Include compiled script into your HTML:
 
 1. Install websocket proxy
 
-    _repo files will be included later_
+    For Debian-based systems:
         
     ```
-    apt install wsock_rtsp_proxy # Debian-based systems
+    curl -o- http://repo.tom.ru/rpm/websockrtsprepo-1-0.deb | dpkg --install 
+    apt install websockrtspproxy # Debian-based systems
     ```
 
-    or 
+    or Fedora:
     
     ```
-    dnf install wsock_rtsp_proxy # Fedora
+    dnf install http://repo.tom.ru/rpm/websock_rtsp_repo-1-0.noarch.rpm
+    dnf install websock_rtsp_proxy
     ```
 
-2. Configure port in /etc/wsock_rtsp_proxy
+2. Configure port in /etc/ws_rtsp.ini
+
+    This port should be open in your firewall. Also you can pass request to this port from your proxy. (for example: http://nginx.org/en/docs/http/websocket.html) 
 
 3. Run it
 
 ```
-> service wsock_rtsp_proxy start
+> service ws_rtsp start
 ```
